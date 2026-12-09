@@ -23,6 +23,11 @@ Optional:
     - max_size_gb
     - tags
     - zone_redundant
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -48,6 +53,12 @@ EOT
       name     = string
       tier     = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
