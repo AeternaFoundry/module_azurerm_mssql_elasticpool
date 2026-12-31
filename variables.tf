@@ -63,6 +63,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.mssql_elasticpools : (
+        can(regex("^[^&%\\\\\\/?]{0,127}[^\\s.&%\\\\\\/?]$", v.name))
+      )
+    ])
+    error_message = "can't end with '.' or ' ', can't contain '%,&,\\,/,?' or control characters, and can't have more than 128 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_elasticpools : (
         length(trimspace(v.location)) > 0
       )
     ])
@@ -99,6 +107,14 @@ EOT
       )
     ])
     error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_elasticpools : (
+        can(regex("^[0-9a-z]([-0-9a-z]{0,61}[0-9a-z])?$", v.server_name))
+      )
+    ])
+    error_message = "can contain only lowercase letters, numbers, and '-', but can't start or end with '-' or have more than 63 characters"
   }
   validation {
     condition = alltrue([
@@ -204,6 +220,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
